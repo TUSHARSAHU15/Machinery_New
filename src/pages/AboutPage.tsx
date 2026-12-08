@@ -16,9 +16,11 @@ import {
   Printer,
   Sparkles,
 } from 'lucide-react';
-import { COMPANY_INFO, BRANDS, IMAGES, getWhatsAppUrl } from '../data/machinery';
+import { COMPANY_INFO, BRANDS, getWhatsAppUrl } from '../data/machinery';
+import { useMedia } from '../context/MediaContext';
 
 export const AboutPage: React.FC = () => {
+  const { siteImages } = useMedia();
   return (
     <div className="w-full bg-white">
       {/* Page Title Banner */}
@@ -68,7 +70,7 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="border-2 border-[#c6d093] rounded-lg overflow-hidden bg-[#F5FAFE] p-4 shadow-sm">
               <img
-                src={IMAGES.hero}
+                src={siteImages.aboutShowcase}
                 alt="Machinery Hub offset printing machinery"
                 className="w-full h-56 object-cover rounded mb-4"
               />
@@ -181,7 +183,7 @@ export const AboutPage: React.FC = () => {
 
             <div className="relative h-64 sm:h-72 md:h-80 w-full rounded overflow-hidden bg-[#002b40] my-2 border border-[#004669]/20 shadow-xs">
               <img
-                src={IMAGES.directorPortrait}
+                src={siteImages.directorPortrait}
                 alt="Mr. Anand Karna - Director, Machinery Hub Nepal"
                 className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
               />

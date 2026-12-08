@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T09:59:41.610Z",
+  "machines": {
+    "manual-paper-cutting-machine-motor": {
+      "images": [
+        "/assets/machines/manual-paper-cutter.jpg"
+      ]
+    },
+    "automatic-paper-folding-machine": {
+      "images": [
+        "/assets/machines/auto-paper-folding-machine.jpg"
+      ],
+      "videos": []
+    },
+    "semi-automatic-paper-cutting-machine": {
+      "images": [
+        "/assets/machines/semi-auto-paper-cutter.jpg"
+      ]
+    },
+    "polar-cutting-machine": {
+      "images": [
+        "/assets/machines/polar-paper-cutter.png"
+      ]
+    },
+    "notebook-stitching-machine-motor": {
+      "images": [
+        "/assets/machines/notebook-stitching-motor.jpg"
+      ]
+    },
+    "edge-squaring-port-making-machine": {
+      "images": [
+        "/assets/machines/edge-squaring-port-making.jpg"
+      ]
+    },
+    "notebook-packing-l-sealer-shrink-tunnel": {
+      "images": [
+        "/assets/machines/l-sealer-shrink-tunnel-factory.jpg"
+      ]
+    },
+    "offset-28x40-press": {
+      "images": [
+        "/assets/machines/heidelberg-speedmaster-card.jpg"
+      ]
+    },
+    "offset-20x29-press": {
+      "images": [
+        "/assets/machines/komori-lithrone-offset.jpg"
+      ]
+    },
+    "komori-lithrone-multicolour-offset": {
+      "images": [
+        "/assets/machines/komori-lithrone-offset.jpg"
+      ]
+    },
+    "offset-19x26-press": {
+      "images": [
+        "/assets/machines/adast-dominant-offset.jpg"
+      ]
+    },
+    "adast-dominant-offset-press": {
+      "images": [
+        "/assets/machines/adast-dominant-offset.jpg"
+      ]
+    },
+    "small-size-offset-presses": {
+      "images": [
+        "/assets/machines/small-offset-hamada.jpg"
+      ]
+    },
+    "autoprint-1520-mini-offset": {
+      "images": [
+        "/assets/machines/autoprint-mini-offset.jpg"
+      ]
+    },
+    "autoprint-knight-nx-offset": {
+      "images": [
+        "/assets/machines/autoprint-knight-nx.jpg"
+      ]
+    },
+    "stallion-3-in-1-notebook": {
+      "images": [
+        "/assets/notebook-DtCPrakx.jpg"
+      ]
+    },
+    "reel-to-sheet-cutter": {
+      "images": [
+        "/assets/cutting-BxZQ6G3Y.jpg"
+      ]
+    },
+    "glue-binding-multi-clamp": {
+      "images": [
+        "/assets/machines/glue-binding-multi-clamp-factory.jpg"
+      ]
+    },
+    "single-clamp-perfect-glue-binding-machine": {
+      "images": [
+        "/assets/machines/glue-binding-1-clamp.jpg"
+      ]
+    },
+    "non-woven-bag-printing-machine": {
+      "images": [
+        "/assets/machines/non-woven-bag-printing-machine.jpg"
+      ]
+    },
+    "fiber-bag-making-machine": {
+      "images": [
+        "/assets/machines/fiber-bag-making-machine.jpg"
+      ]
+    },
+    "paper-pressing-machine": {
+      "images": [
+        "/assets/machines/paper-pressing-machine.jpg"
+      ]
+    },
+    "thermal-hydraulic-lamination-machine": {
+      "images": [
+        "/assets/machines/lamination-machine.jpg"
+      ]
+    },
+    "automatic-file-eyeleting-machine": {
+      "images": [
+        "/assets/machines/file-eyeleting-machine.jpg"
+      ]
+    },
+    "hard-case-making-machine": {
+      "images": [
+        "/assets/machines/hard-case-making-machine.jpg"
+      ]
+    },
+    "motorized-file-master-machine": {
+      "images": [
+        "/assets/machines/file-master-machine.jpg"
+      ]
+    },
+    "motorized-paper-gluing-machine": {
+      "images": [
+        "/assets/machines/paper-gluing-machine.jpg"
+      ]
+    },
+    "rotary-creasing-cutting-machine": {
+      "images": [
+        "/assets/machines/rotary-creasing-machine.jpg"
+      ]
+    },
+    "heavy-duty-platen-die-cutting-machine": {
+      "images": [
+        "/assets/machines/platen-die-cutting-machine.jpg"
+      ]
+    }
+  },
+  "heroSlides": {},
+  "heroSlideList": [
+    {
+      "img": "/assets/machines/heidelberg-speedmaster-hero.jpg",
+      "badge": "HEIDELBERG SPEEDMASTER · DIRECT IMPORT",
+      "title": "Heidelberg Multi-Colour Offset Printing Machinery",
+      "subtitle": "Available to Import on Order: 28×40 (1-8 Colours), 20×29 (1-8 Colours), 19×26 (1-4 Colours) & Small Sizes (Autoprint & Sahil)"
+    },
+    {
+      "img": "/assets/machines/komori-lithrone-hero.jpg",
+      "badge": "KOMORI LITHRONE · DIRECT IMPORT FROM JAPAN",
+      "title": "Komori Multi-Colour High-Speed Offset Presses",
+      "subtitle": "Available to Import on Order: Lithrone G37, 28/29 & 40 (4, 5, 6 & 8 Colours) with PQC-S Automation & Pre-Shipment Inspection"
+    },
+    {
+      "img": "/assets/notebook-DtCPrakx.jpg",
+      "badge": "Notebook Manufacturing",
+      "title": "Stallion 3-in-1 Notebook Machines with German Heads",
+      "subtitle": "Also Supplying Proven Economical Solutions from Chetan & Harbhajan for Notebook Manufacturers"
+    },
+    {
+      "img": "/assets/processing-B9OWsBlQ.jpg",
+      "badge": "Authorized Dealership",
+      "title": "Authorized Dealer in Nepal for Autoprint & Sahil",
+      "subtitle": "Official Printing & Allied Machinery Solutions with Factory-Backed Support and Genuine Spare Parts"
+    },
+    {
+      "img": "/assets/cutting-BxZQ6G3Y.jpg",
+      "badge": "Post-Press & Bindery",
+      "title": "Paper Cutting, Reel-to-Sheet, Slitting & Folding Machinery",
+      "subtitle": "Polar, Stahl, MBO, Shoei, Itoh & Nagai — Precision Tested Before Dispatch Across Nepal"
+    }
+  ],
+  "siteImages": {},
+  "categories": {},
+  "otherMachines": {
+    "heading": "",
+    "subtitle": "",
+    "description": "",
+    "photos": [],
+    "videos": []
+  }
+}

@@ -7,10 +7,20 @@ import { WhatsAppFab } from './WhatsAppFab';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname, search } = useLocation();
+  const isAdminRoute = pathname.startsWith('/admin');
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname, search]);
+
+  if (isAdminRoute) {
+    return (
+      <div className="min-h-screen bg-[#f4f7fa] selection:bg-[#004669] selection:text-white">
+        {children}
+        <Toaster position="bottom-right" richColors />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen py-0 md:py-6 px-0 md:px-3 flex justify-center selection:bg-[#004669] selection:text-white">

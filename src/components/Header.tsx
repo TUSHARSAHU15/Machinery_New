@@ -9,6 +9,7 @@ export const NAV_ITEMS = [
   { to: '/about', label: 'ABOUT US' },
   { to: '/we-import', label: 'WE IMPORT' },
   { to: '/services', label: 'SERVICES' },
+  { to: '/discover-more', label: 'DISCOVER MORE' },
   { to: '/contactus', label: 'CONTACT US' },
 ];
 
@@ -50,14 +51,14 @@ export const Header: React.FC = () => {
       <nav id="main-header" className="bg-[#004669] text-white w-full shadow-md sticky top-0 z-40">
         <div className="flex items-center justify-between px-4 sm:px-6 min-h-[46px]">
           {/* Desktop Nav Links */}
-          <ul className="hidden md:flex items-center space-x-1 font-roboto text-[12px] font-bold tracking-wider uppercase">
+          <ul className="hidden md:flex items-center space-x-0.5 font-roboto text-[12px] font-bold tracking-wider uppercase">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
                   end={item.end}
                   className={({ isActive }) =>
-                    `inline-block px-4 py-3 transition-colors duration-150 ${
+                    `inline-block px-3.5 py-3 whitespace-nowrap transition-colors duration-150 ${
                       isActive
                         ? 'text-[#f4c23d] bg-[#003854]'
                         : 'text-white hover:text-[#f4c23d] hover:bg-[#003854]/50'

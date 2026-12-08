@@ -1,12 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Filter, MessageSquare, ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
-import { MACHINES, CATEGORIES, formatPrice, getWhatsAppUrl } from '../data/machinery';
+import { Filter, MessageSquare, ArrowRight, CheckCircle2, ChevronRight, Play, ZoomIn } from 'lucide-react';
+import { formatPrice, getWhatsAppUrl } from '../data/machinery';
+import { useMedia } from '../context/MediaContext';
+import { Machine } from '../types';
+import { ImageLightboxModal } from '../components/ImageLightboxModal';
 
 export const StockListPage: React.FC = () => {
+  const { machines, categories } = useMedia();
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryParam = searchParams.get('cat') || 'all';
   const [selectedCategory, setSelectedCategory] = useState(categoryParam);
+  const [enlargedMachine, setEnlargedMachine] = useState<Machine | null>(null);
 
   useEffect(() => {
     setSelectedCategory(categoryParam);
@@ -24,10 +29,10 @@ export const StockListPage: React.FC = () => {
 
   const filteredMachines =
     selectedCategory === 'all'
-      ? MACHINES
-      : MACHINES.filter((m) => m.category === selectedCategory);
+      ? machines
+      : machines.filter((m) => m.category === selectedCategory);
 
-  const activeCategoryObj = CATEGORIES.find((c) => c.slug === selectedCategory);
+  const activeCategoryObj = categories.find((c) => c.slug === selectedCategory);
 
   return (
     <div className="w-full bg-white">
@@ -67,10 +72,10 @@ export const StockListPage: React.FC = () => {
                 : 'bg-[#F5FAFE] text-[#666666] hover:bg-[#004669]/10'
             }`}
           >
-            All Machinery We Import ({MACHINES.length})
+            All Machinery We Import ({machines.length})
           </button>
-          {CATEGORIES.map((cat, idx) => {
-            const count = MACHINES.filter((m) => m.category === cat.slug).length;
+          {categories.map((cat, idx) => {
+            const count = machines.filter((m) => m.category === cat.slug).length;
             return (
               <button
                 key={cat.slug}
@@ -117,7 +122,12 @@ export const StockListPage: React.FC = () => {
               className="border border-[#e1e8ed] rounded-lg overflow-hidden bg-white shadow-sm hover:border-[#004669] transition duration-200 flex flex-col group"
             >
               {/* Image & Badge */}
-              <div className="relative h-56 bg-white overflow-hidden flex items-center justify-center p-3 border-b border-[#f1f5f9]">
+              <button
+                type="button"
+                onClick={() => setEnlargedMachine(machine)}
+                className="relative h-56 w-full bg-white overflow-hidden flex items-center justify-center p-3 border-b border-[#f1f5f9] cursor-zoom-in text-left"
+                title="Click to enlarge photo"
+              >
                 <img
                   src={machine.images[0]}
                   alt={machine.name}
@@ -129,10 +139,18 @@ export const StockListPage: React.FC = () => {
                 <span className="absolute bottom-2.5 left-2.5 bg-[#25D366] text-white font-roboto text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow">
                   Available to Import
                 </span>
-                <span className="absolute top-2.5 right-2.5 bg-[#F5FAFE] text-[#004669] border border-[#e1e8ed] text-[10px] font-roboto font-bold px-2 py-0.5 rounded shadow-xs">
+                {machine.videos && machine.videos.length > 0 && (
+                  <span className="absolute bottom-2.5 right-2.5 bg-[#e8b328] text-[#003854] font-roboto text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow inline-flex items-center gap-1">
+                    <Play className="h-2.5 w-2.5 fill-current" /> Video ({machine.videos.length})
+                  </span>
+                )}
+                <span className="absolute top-2.5 right-2.5 bg-[#F5FAFE] text-[#004669] border border-[#e1e8ed] text-[10px] font-roboto font-bold px-2 py-0.5 rounded shadow-xs max-w-[160px] truncate">
                   Model: {machine.model}
                 </span>
-              </div>
+                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#003854]/85 text-white text-[11px] font-roboto font-bold uppercase tracking-wider px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition shadow-md pointer-events-none">
+                  <ZoomIn className="h-3.5 w-3.5 text-[#e8b328]" /> Enlarge Image
+                </span>
+              </button>
 
               {/* Details */}
               <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
@@ -214,6 +232,48 @@ export const StockListPage: React.FC = () => {
           </Link>
         </div>
       </div>
+
+      {/* Enlarge Machine Photo Lightbox */}
+      <ImageLightboxModal
+        isOpen={Boolean(enlargedMachine)}
+        title={enlargedMachine?.name || ''}
+        subtitle={
+          enlargedMachine
+            ? `Model: ${enlargedMachine.model} · Condition: ${enlargedMachine.condition}`
+            : ''
+        }
+        images={enlargedMachine?.images || []}
+        description={enlargedMachine?.description}
+        onClose={() => setEnlargedMachine(null)}
+        footer={
+          enlargedMachine && (
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span className="text-xs font-extrabold text-[#004669]">
+                {formatPrice(enlargedMachine.price)}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  to={`/machines/${enlargedMachine.slug}`}
+                  onClick={() => setEnlargedMachine(null)}
+                  className="px-3.5 py-1.5 rounded bg-[#004669] hover:bg-[#003854] text-white text-[11px] font-roboto font-bold uppercase tracking-wider inline-flex items-center gap-1 transition"
+                >
+                  Specs &amp; Details <ArrowRight className="h-3 w-3" />
+                </Link>
+                <a
+                  href={getWhatsAppUrl(
+                    `Hello Mr. Anand Karna ji, I want a price quotation for ${enlargedMachine.name} (Model: ${enlargedMachine.model}).`
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3.5 py-1.5 rounded bg-[#25D366] hover:brightness-105 text-white text-[11px] font-roboto font-bold uppercase tracking-wider inline-flex items-center gap-1 transition"
+                >
+                  <MessageSquare className="h-3 w-3" /> Inquire on WhatsApp
+                </a>
+              </div>
+            </div>
+          )
+        }
+      />
     </div>
   );
 };

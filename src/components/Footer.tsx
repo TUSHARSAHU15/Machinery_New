@@ -2,8 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, ShieldCheck, Factory } from 'lucide-react';
 import { COMPANY_INFO, getWhatsAppUrl } from '../data/machinery';
+import { useMedia } from '../context/MediaContext';
 
 export const Footer: React.FC = () => {
+  const { siteImages } = useMedia();
   return (
     <footer className="w-full bg-white border-t border-[#eef2f5] mt-8 text-[#8997a5]">
       {/* Information Row */}
@@ -13,7 +15,7 @@ export const Footer: React.FC = () => {
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <img
-                src="/assets/logo.png"
+                src={siteImages.logo}
                 alt="Machinery Hub Logo"
                 className="h-12 w-auto object-contain drop-shadow-sm"
               />
@@ -155,8 +157,16 @@ export const Footer: React.FC = () => {
               Services
             </Link>
             <span>|</span>
+            <Link to="/discover-more" className="text-[#8997a5] hover:text-[#004669] transition">
+              Discover More
+            </Link>
+            <span>|</span>
             <Link to="/contactus" className="text-[#8997a5] hover:text-[#004669] transition">
               Contact Us
+            </Link>
+            <span>|</span>
+            <Link to="/admin" className="text-[#8997a5] hover:text-[#004669] transition">
+              Admin
             </Link>
           </div>
         </div>

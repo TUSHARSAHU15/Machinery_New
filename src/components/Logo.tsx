@@ -1,14 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_INFO } from '../data/machinery';
+import { useMedia } from '../context/MediaContext';
 
 export const Logo: React.FC = () => {
+  const { siteImages } = useMedia();
   return (
     <Link to="/" className="inline-flex flex-col items-center text-center group">
       <div className="flex items-center gap-3.5">
         {/* Official Machinery Hub Logo Badge */}
         <img
-          src="/assets/logo.png"
+          src={siteImages.logo}
           alt="Machinery Hub Logo"
           className="h-16 w-auto sm:h-20 object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-200"
         />
