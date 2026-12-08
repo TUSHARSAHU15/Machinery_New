@@ -1,6 +1,5 @@
 # Machinery Hub — Industrial Machinery Solutions
-
-An exact replica of [imagery-and-identity.lovable.app](https://imagery-and-identity.lovable.app/) built with **React**, **Vite**, **TypeScript**, and **Tailwind CSS**.
+ built with **React**, **Vite**, **TypeScript**, and **Tailwind CSS**.
 
 ## Features & Highlights
 
